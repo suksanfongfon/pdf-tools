@@ -1,5 +1,8 @@
 name: Daily Srimuang prices
 on:
+  push:
+    paths: ['.github/workflows/srimuang.yml', 'srimuang/collect.py']
+    branches: [main]
   schedule:
     - cron: '0 7 * * *'
   workflow_dispatch:
@@ -13,9 +16,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch wholesale report
-        run: python3 srimuang/collect.py
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            cp srimuang/collect.py "$RUNNER_TEMP/collect.py"
+            python3 "$RUNNER_TEMP/collect.py"
+          else
+            python3 srimuang/collect.py
+          fi
       - name: Archive available dates
-        if: success() || failure()
+        if: always() && github.event_name != 'push'
         run: |
           git add -- srimuang/????-??-??.csv
           if ! git diff --cached --quiet; then
