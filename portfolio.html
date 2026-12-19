@@ -74,9 +74,44 @@ summary{cursor:pointer;font-weight:bold}
 #prices :is(th,td):first-child{text-align:left}
 #grow small{display:block;margin:8px 0}
 @media(max-width:560px){#grow{font-size:14px}#grow .controls{grid-template-columns:1fr 1fr}#vegetable{grid-column:1/-1}}
+
+#daily{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;background:#d4ed99;border:2px solid;border-radius:20px;box-shadow:4px 4px var(--ink);margin:22px 3px 0 0;padding:18px 22px}
+#daily h2{font-size:24px;letter-spacing:-.6px}
+#daily small{display:block;font-size:13px}
+#daily .heading{display:flex;align-items:center;gap:12px}
+#dailyList{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:14px}
+#dailyList div{border-left:1px solid #19191555}
+#dailyList b{display:block;font-size:23px;line-height:1.25}
+#dailyList:empty{display:block}
+#daily .pill{white-space:nowrap;font-size:14px;padding:9px 16px}
+#daily .pill:hover{background:var(--orange);color:var(--ink)}
+@media(max-width:1050px){
+ #daily{grid-template-columns:1fr auto;gap:13px;padding:15px}
+ #dailyList{grid-area:2/1/3/3;border-top:1px solid #19191555;padding-top:10px}
+ #dailyList div:first-child{border:none}
+}
+@media(max-width:600px){
+ #daily .heading svg{display:none}
+ #daily h2{font-size:20px}
+ #daily small{font-size:12px}
+ #daily .pill{padding:6px 10px;font-size:13px}
+ #dailyList{font-size:12px}
+ #dailyList b{font-size:18px}
+ #daily{padding:12px 8px;gap:10px;border-radius:14px}
+}
+@media(max-width:400px){#dailyList{grid-template-columns:repeat(2,1fr);row-gap:8px}#dailyList div:nth-child(3){border:none}}
 </style>
 <nav id="top"><a href="#top" class="logo"><b>&lt;/&gt;</b>SUKSAN</a><div class="menu"><a href="#work">ผลงาน</a><button onclick="about.showModal()">เกี่ยวกับผม</button><a class="pill" href="https://github.com/suksanfongfon">GitHub ↗</a></div></nav>
 <main>
+<section id="daily" aria-labelledby="dailyTitle">
+<div class="heading"><svg width="55" height="60" viewBox="0 0 60 66" aria-hidden="true">
+<g transform="rotate(28 30 33)" stroke="#191915" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#51ad63" d="M29 24Q9 20 14 10Q18 6 25 14Q22 0 31 2Q37 3 34 15Q46 4 48 12Q49 19 29 24Z"/>
+<path fill="#ff7936" d="M14 32C10 13 50 13 46 32Q40 57 30 63Q21 59 14 32Z"/>
+<path d="M15 33h8m19 6h-8m-13 8h6" fill="none"/></g></svg>
+<div><h2 id="dailyTitle">ราคาผักวันนี้</h2><small id="dailyStamp" role="status">กำลังโหลดราคาตลาดศรีเมือง…</small><small>ราคาขายส่ง · บาท/กก.</small></div></div>
+<div id="dailyList"></div><button class="pill dark" id="allPrices">ดูราคาทั้งหมด ↗</button>
+</section>
 <section class="hero"><div><div class="label">PERSONAL PORTFOLIO</div>
 <h1>SUKSAN<span>IDEA <em>to</em></span><span>AI CODING</span></h1>
 <p>ผมใช้ AI ช่วยเขียนโค้ด เปลี่ยนไอเดียให้เป็นเว็บที่ใช้ได้จริง</p>
@@ -196,6 +231,22 @@ recommend()
   }
   el('prices').scrollTop=0
  }
+ function showBanner(day){
+  const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10)
+  el('dailyTitle').textContent=day===today?'ราคาผักวันนี้':'ราคาผักล่าสุด'
+  el('dailyStamp').textContent='ตลาดศรีเมือง · '+stamp(day)
+  const names=['แตงกวา','ผักบุ้งจีน','คะน้าต้น','ผักชีไทย']
+  const available=rows.filter(r=>r.unit==='กิโลกรัม'&&r.mid!==null)
+  const picks=names.map(n=>available.find(r=>r.name===n)).filter(Boolean)
+  el('dailyList').replaceChildren()
+  for(const r of [...new Set([...picks,...available])].slice(0,4)){
+   const cell=document.createElement('div')
+   const value=document.createElement('b')
+   value.textContent=r.price
+   cell.append(r.name,value)
+   el('dailyList').append(cell)
+  }
+ }
  async function loadMarket(){
   if(loading)return
   loading=true
@@ -214,6 +265,7 @@ recommend()
    if(!current)throw Error()
    const previous=new Map(prior?.data.map(r=>[key(r),r.mid])||[])
    rows=current.data
+   showBanner(current.day)
    for(const r of rows){
     const old=previous.get(key(r))
     r.diff=old==null||r.mid==null?null:r.mid-old
@@ -224,12 +276,21 @@ recommend()
    el('marketPanel').hidden=false
    paintMarket()
   }catch{
+   el('dailyStamp').textContent='โหลดราคาไม่ได้ กดดูราคาทั้งหมดเพื่อลองอีกครั้ง'
    el('marketPanel').hidden=true
    el('marketDate').textContent='โหลดราคาไม่ได้ ลองเปิดใหม่หรือดูจากตลาดโดยตรง'
   }finally{loading=false}
  }
  for(const id of ['vegetable','unit','order'])el(id).addEventListener('input',paintMarket)
- document.querySelector('.card:last-child').addEventListener('click',loadMarket)
+ const marketCard=document.querySelector('.card:last-child')
+ marketCard.addEventListener('click',()=>{if(!rows.length)loadMarket()})
+ el('allPrices').onclick=()=>{
+  el('vegetable').value=''
+  el('order').value='mid'
+  if(rows.length){el('unit').value='กิโลกรัม';paintMarket()}
+  marketCard.click()
+ }
+ loadMarket()
 }
 </script>
 <dialog id="timer"><h2>Focus 25</h2><output id="clock">25:00</output><div class="row"><button class="pill dark" id="toggle">เริ่มจับเวลา</button><button class="pill" id="reset">เริ่มใหม่</button></div></dialog>
