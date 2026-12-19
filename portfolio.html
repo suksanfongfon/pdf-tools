@@ -55,6 +55,13 @@ h1{font-size:15.5vw}p{font-size:16px}.row{flex-wrap:wrap}.filters button{padding
 .clicks{display:block;margin:0 19px 16px;padding-top:10px;border-top:1px solid #19191533;font-size:14px;font-weight:400}
 details{font-size:14px;margin-top:24px;color:#514f48}
 summary{cursor:pointer;font-weight:bold}
+
+@media(min-width:1060px){.grid{grid-template-columns:repeat(4,1fr)}.cover{height:190px}.cover svg{width:74%}.desc{font-size:15px}}
+@media(min-width:761px) and (max-width:1059px){.grid{grid-template-columns:repeat(2,1fr)}}
+#grow select{width:100%;display:block;font:inherit;background:white;border:1.5px solid;border-radius:10px;padding:10px;margin:4px 0 15px;color:inherit}
+#suggestion{background:#dfefbf;border-radius:15px;padding:16px;margin:18px 0}
+#suggestion b{display:block;font-size:21px}
+#grow a{text-decoration:underline}
 </style>
 <nav id="top"><a href="#top" class="logo"><b>&lt;/&gt;</b>SUKSAN</a><div class="menu"><a href="#work">ผลงาน</a><button onclick="about.showModal()">เกี่ยวกับผม</button><a class="pill" href="https://github.com/suksanfongfon">GitHub ↗</a></div></nav>
 <main>
@@ -80,6 +87,15 @@ summary{cursor:pointer;font-weight:bold}
 <button class="card" onclick="timer.showModal()"><span class="cover" style="background:#ffd779"><small>03 / DEMO</small>
 <svg viewBox="0 0 200 150" aria-hidden="true"><g transform="rotate(13 100 80)" stroke="#191915" stroke-width="4" stroke-linecap="round"><path d="M100 10V35M88 10H112M141 42L151 30" stroke-width="10"/><circle cx="100" cy="84" r="58" fill="#ff642e"/><circle cx="100" cy="84" r="46" fill="#fffbee"/><path d="M100 48V84L128 97" fill="none"/><circle cx="100" cy="84" r="4"/></g></svg></span>
 <span class="row">Focus 25 <b>↗</b></span><span class="desc">จับเวลาทำงานรอบละ 25 นาที</span></button>
+<button class="card" onclick="document.getElementById('grow').showModal()"><span class="cover" style="background:#d4ed99"><small>04 / DEMO</small>
+<svg viewBox="0 0 200 150" aria-hidden="true"><g stroke="#191915" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<path fill="#38ae66" d="M102 60Q93 4 165 9Q162 67 102 60Z"/>
+<path fill="#8dd349" d="M95 68Q40 75 30 22Q92 17 95 68Z"/>
+<path fill="none" d="M100 85Q94 55 142 28M100 78Q84 55 53 40"/>
+<path fill="#ff713d" d="M51 85H149L136 137Q135 143 126 143H74Q65 143 64 137Z"/>
+<rect x="43" y="74" width="114" height="20" rx="7" fill="#ffa259"/>
+<path d="M80 108v5m40-5v5m-29 6q9 12 18 0M172 57v16m-8-8h16M22 89v12m-6-6h12" fill="none"/></g></svg></span>
+<span class="row">ปลูกอะไรดี? <b>↗</b></span><span class="desc">เลือกผักให้เหมาะกับพื้นที่และแสงแดด</span></button>
 </div>
 <details><summary>วิธีนับยอดเข้าชม</summary>
 ยอดผู้ชมประมาณจากจำนวนเบราว์เซอร์ที่เข้าครั้งแรก โดยบันทึกสถานะไว้ในเครื่อง การเปลี่ยนอุปกรณ์หรือล้างข้อมูลอาจทำให้นับซ้ำ ยอดเปิดหน้าเว็บรวมการรีเฟรช ส่วนยอดเปิดผลงานนับทุกครั้งที่กดการ์ดจากหน้านี้ ไม่รวมการเข้าผ่านลิงก์ตรง
@@ -87,6 +103,28 @@ summary{cursor:pointer;font-weight:bold}
 <footer>SUKSAN © 2026<a href="#top">กลับด้านบน ↑</a></footer>
 <dialog id="about"><h2>สวัสดีครับ ผม SUKSAN</h2><p>ผมเริ่มจากงานเล็ก ๆ ที่อยากทำให้สะดวกขึ้น เช่น จัดหน้า PDF โดยไม่ต้องส่งไฟล์ไปที่เซิร์ฟเวอร์ แล้วใช้ AI ช่วยสร้างและทดลองเว็บแอป คุณลองใช้ผลงานแต่ละชิ้นได้จากหน้านี้ครับ</p><a class="pill" href="https://github.com/suksanfongfon">GitHub ↗</a></dialog>
 <dialog id="palette"><h2>Color Pop</h2>แตะสีเพื่อคัดลอกรหัส HEX<div id="colors"></div><button class="pill dark" onclick="randomize()">สุ่มชุดสีใหม่</button> <span id="feedback" role="status"></span></dialog>
+<dialog id="grow"><h2>ปลูกอะไรดี?</h2>
+<label>ปลูกที่ไหน
+<select id="space"><option>ระเบียงหรือกระถางเล็ก</option><option>กระถางใหญ่</option><option>แปลงในสวน</option></select></label>
+<label>โดนแดดโดยตรงวันละกี่ชั่วโมง
+<select id="sun"><option>น้อยกว่า 3 ชั่วโมง</option><option selected>ตั้งแต่ 3 แต่ไม่ถึง 6 ชั่วโมง</option><option>6 ชั่วโมงขึ้นไป</option></select></label>
+<div id="suggestion" aria-live="polite"></div>
+<small>คำแนะนำเบื้องต้น ควรเลือกพันธุ์ให้เหมาะกับฤดูและอากาศในพื้นที่ด้วย<br><a href="https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables" target="_blank" rel="noopener">อ่านเรื่องแสงแดดและการปลูกในภาชนะ ↗</a></small></dialog>
+<script>
+function recommend(){
+ const area=document.querySelector('#space').selectedIndex
+ const light=document.querySelector('#sun').selectedIndex
+ const leafy=['ผักสลัดใบอ่อน','กวางตุ้งฮ่องเต้','กวางตุ้งหรือผักสลัด']
+ const sunny=['พริกแคระ','พริกหรือมะเขือ','มะเขือเทศหรือมะเขือ']
+ const crop=light===0?'ลองหาจุดที่แดดถึงกว่านี้':light===2?sunny[area]:leafy[area]
+ const advice=light===0?['ย้ายกระถางไปริมระเบียงที่ได้แดดเช้า','ลองตั้งกระถางในจุดที่พ้นเงาหลังคา','ลองเลือกมุมแปลงที่พ้นเงาต้นไม้'][area]+' ให้ได้แดดอย่างน้อย 3 ชั่วโมงต่อวัน แล้วเริ่มจากผักใบ':
+ light===2?['เลือกพันธุ์ต้นเตี้ยและเช็กขนาดกระถางที่แนะนำบนซองเมล็ด','ใช้กระถางมีรูระบายน้ำ แยกปลูกต้นละใบ','เว้นระยะตามซองเมล็ดและเตรียมไม้ค้ำเมื่อเริ่มติดผล'][area]:
+ ['หว่านบาง ๆ ในกระถางมีรูระบายน้ำ','เว้นระยะให้ใบแผ่ออกได้และอย่าให้น้ำขัง','เริ่มปลูกแถวสั้น ๆ แล้วทยอยหว่านเพิ่ม'][area]+' เลือกช่วงอากาศเย็นหรือพันธุ์ทนร้อน'
+ document.querySelector('#suggestion').innerHTML='<b>'+crop+'</b>'+advice
+}
+document.querySelector('#grow').addEventListener('change',recommend)
+recommend()
+</script>
 <dialog id="timer"><h2>Focus 25</h2><output id="clock">25:00</output><div class="row"><button class="pill dark" id="toggle">เริ่มจับเวลา</button><button class="pill" id="reset">เริ่มใหม่</button></div></dialog>
 <script>
 document.querySelectorAll('dialog').forEach(dialog=>{
@@ -161,7 +199,7 @@ async function record(key, increment=false){
   return false
  }
 }
-const projects=['pagemint','colorpop','focus25']
+const projects=['pagemint','colorpop','focus25','grow']
 document.querySelectorAll('.card').forEach((card,i)=>{
  const key=projects[i]
  const stat=document.createElement('span')
