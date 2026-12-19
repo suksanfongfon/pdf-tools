@@ -49,13 +49,20 @@ output{display:block;font:bold 72px monospace;text-align:center;margin:30px 0}
 nav{height:72px}.menu{gap:10px;font-size:14px}.menu>a:first-child{display:none}.logo{font-size:20px}.menu .pill{padding:5px 12px}
 .hero,.grid{grid-template-columns:1fr}.hero{padding:38px 0 24px}.hero img{width:82%;max-width:360px;margin:25px auto 0}
 h1{font-size:15.5vw}p{font-size:16px}.row{flex-wrap:wrap}.filters button{padding:6px 12px}.cover{height:210px}}
+
+.stats{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:#514f48}
+.stats b,.clicks b{color:var(--ink);font-variant-numeric:tabular-nums}
+.clicks{display:block;margin:0 19px 16px;padding-top:10px;border-top:1px solid #19191533;font-size:14px;font-weight:400}
+details{font-size:14px;margin-top:24px;color:#514f48}
+summary{cursor:pointer;font-weight:bold}
 </style>
 <nav id="top"><a href="#top" class="logo"><b>&lt;/&gt;</b>SUKSAN</a><div class="menu"><a href="#work">ผลงาน</a><button onclick="about.showModal()">เกี่ยวกับผม</button><a class="pill" href="https://github.com/suksanfongfon">GitHub ↗</a></div></nav>
 <main>
 <section class="hero"><div><div class="label">PERSONAL PORTFOLIO</div>
 <h1>SUKSAN<span>IDEA <em>to</em></span><span>AI CODING</span></h1>
 <p>ผมใช้ AI ช่วยเขียนโค้ด เปลี่ยนไอเดียให้เป็นเว็บที่ใช้ได้จริง</p>
-<a class="pill cta" href="#work">ดูผลงานทั้งหมด <strong>↓</strong></a></div>
+<a class="pill cta" href="#work">ดูผลงานทั้งหมด <strong>↓</strong></a>
+<div class="stats"><span>ผู้ชมประมาณ <b data-stat="visitors">–</b> ราย</span><span>เปิดหน้าเว็บ <b data-stat="views">–</b> ครั้ง</span></div></div>
 <img src="mascot.svg" alt="มาสคอตคอมพิวเตอร์สีส้มกำลังวิ่ง" width="520" style="max-width:100%"></section>
 <section id="work"><div class="row"><h2><i>✳</i> ผลงานของผม</h2>
 <div class="filters"><button aria-pressed="true">ทั้งหมด</button> <button>เว็บแอป</button> <button>เดโม</button></div></div>
@@ -73,7 +80,10 @@ h1{font-size:15.5vw}p{font-size:16px}.row{flex-wrap:wrap}.filters button{padding
 <button class="card" onclick="timer.showModal()"><span class="cover" style="background:#ffd779"><small>03 / DEMO</small>
 <svg viewBox="0 0 200 150" aria-hidden="true"><g transform="rotate(13 100 80)" stroke="#191915" stroke-width="4" stroke-linecap="round"><path d="M100 10V35M88 10H112M141 42L151 30" stroke-width="10"/><circle cx="100" cy="84" r="58" fill="#ff642e"/><circle cx="100" cy="84" r="46" fill="#fffbee"/><path d="M100 48V84L128 97" fill="none"/><circle cx="100" cy="84" r="4"/></g></svg></span>
 <span class="row">Focus 25 <b>↗</b></span><span class="desc">จับเวลาทำงานรอบละ 25 นาที</span></button>
-</div></section></main>
+</div>
+<details><summary>วิธีนับยอดเข้าชม</summary>
+ยอดผู้ชมประมาณจากจำนวนเบราว์เซอร์ที่เข้าครั้งแรก โดยบันทึกสถานะไว้ในเครื่อง การเปลี่ยนอุปกรณ์หรือล้างข้อมูลอาจทำให้นับซ้ำ ยอดเปิดหน้าเว็บรวมการรีเฟรช ส่วนยอดเปิดผลงานนับทุกครั้งที่กดการ์ดจากหน้านี้ ไม่รวมการเข้าผ่านลิงก์ตรง
+<br>เว็บใช้ <a href="https://countapi.mileshilliard.com/">CountAPI</a> บันทึกยอดรวมสาธารณะ ผู้ให้บริการได้รับ IP ตามปกติของการเชื่อมต่อ ตัวเลขอาจคลาดเคลื่อนจากบอตหรือการบล็อกคำขอ เครื่องหมาย – หมายถึงยังไม่มียอดที่แสดงได้</details></section></main>
 <footer>SUKSAN © 2026<a href="#top">กลับด้านบน ↑</a></footer>
 <dialog id="about"><h2>สวัสดีครับ ผม SUKSAN</h2><p>ผมเริ่มจากงานเล็ก ๆ ที่อยากทำให้สะดวกขึ้น เช่น จัดหน้า PDF โดยไม่ต้องส่งไฟล์ไปที่เซิร์ฟเวอร์ แล้วใช้ AI ช่วยสร้างและทดลองเว็บแอป คุณลองใช้ผลงานแต่ละชิ้นได้จากหน้านี้ครับ</p><a class="pill" href="https://github.com/suksanfongfon">GitHub ↗</a></dialog>
 <dialog id="palette"><h2>Color Pop</h2>แตะสีเพื่อคัดลอกรหัส HEX<div id="colors"></div><button class="pill dark" onclick="randomize()">สุ่มชุดสีใหม่</button> <span id="feedback" role="status"></span></dialog>
@@ -128,4 +138,57 @@ toggle.onclick=()=>{
  paint()
 }
 reset.onclick=()=>{clearInterval(interval);remaining=1500000;end=0;paint()}
-</script></html>
+</script><script>
+const counts = new Map()
+const liveSite = location.hostname === 'suksanfongfon.github.io'
+async function record(key, increment=false){
+ if(!liveSite) return
+ const target = document.querySelector('[data-stat="'+key+'"]')
+ const version = (counts.get(key)||0)+1
+ counts.set(key,version)
+ try{
+  const action = increment?'hit':'get'
+  const response = await fetch('https://countapi.mileshilliard.com/api/v1/'+action+'/suksan-idea-9f1c74-'+key+'?t='+Date.now(),{
+   keepalive:increment,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'
+  })
+  const data = await response.json()
+  const value = !increment && response.status===404 && data.error==='Key not found'?0:data.value
+  if(!Number.isSafeInteger(value)) throw Error()
+  if(counts.get(key)===version) target.textContent=value.toLocaleString('th-TH')
+  return true
+ } catch {
+  if(counts.get(key)===version) target.textContent='–'
+  return false
+ }
+}
+const projects=['pagemint','colorpop','focus25']
+document.querySelectorAll('.card').forEach((card,i)=>{
+ const key=projects[i]
+ const stat=document.createElement('span')
+ stat.className='clicks'
+ stat.innerHTML='↗ เปิดผลงาน <b data-stat="'+key+'">–</b> ครั้ง'
+ card.append(stat)
+ card.addEventListener('click',()=>record(key,true))
+ if(card.tagName==='A') card.addEventListener('auxclick',e=>{if(e.button===1) record(key,true)})
+ record(key)
+})
+async function audience(){
+ if(!liveSite)return
+ const flag='suksan-portfolio-visited-v1'
+ try{
+  if(localStorage.getItem(flag)) return record('visitors')
+  localStorage.setItem(flag,'1')
+  if(!await record('visitors',true)) localStorage.removeItem(flag)
+ }catch{record('visitors')}
+}
+function startStats(){
+ record('views',true)
+ audience()
+}
+if(document.prerendering) document.addEventListener('prerenderingchange',startStats,{once:true})
+else startStats()
+window.addEventListener('pageshow',event=>{
+ if(event.persisted) ['views','visitors',...projects].forEach(key=>record(key))
+})
+</script>
+</html>
