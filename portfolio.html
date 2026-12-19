@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUKSAN — IDEA to AI CODING</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191915;--orange:#ff642e;--paper:#faf8ef}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,system-ui,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit;font-weight:bold}
+button{background:transparent;border:0}
+nav,main,footer{width:min(1160px,90%);margin:auto}
+nav,footer,.row,.logo,.pill{display:flex;align-items:center;justify-content:space-between;gap:14px}
+nav{height:88px;border-bottom:2px solid}
+.logo{font:1000 25px Arial;letter-spacing:-1px;gap:9px}
+.logo b{background:var(--orange);border:2px solid;border-radius:10px;font:bold 20px/36px monospace;width:42px;text-align:center;transform:rotate(-6deg)}
+.menu{display:flex;align-items:center;gap:32px}
+.pill,.filters button{border:2px solid var(--ink);border-radius:40px;padding:8px 21px;display:inline-flex;justify-content:center}
+.pill:hover,.filters button[aria-pressed=true],.dark{background:var(--ink);color:var(--paper)}
+.hero{display:grid;grid-template-columns:55% 45%;align-items:center;padding:50px 0 56px}
+.label{font:bold 13px monospace;letter-spacing:2px;display:flex;align-items:center;gap:10px}
+.label:before{content:'';width:11px;height:11px;background:var(--orange);border:2px solid;border-radius:50%}
+h1{font:1000 clamp(60px,8.8vw,114px)/.96 Arial,sans-serif;letter-spacing:-.055em;margin:22px 0 18px;-webkit-text-stroke:.025em}
+h1 span{display:block;white-space:nowrap;font-size:.77em;color:#f85a23;margin-top:9px}
+em{font:bold italic .68em Georgia;margin-left:.12em;letter-spacing:-.06em;color:var(--ink);-webkit-text-stroke:0}
+p{color:#514f48;margin:0 0 25px;font-size:18px}
+.cta{background:var(--orange);box-shadow:4px 4px var(--ink);padding:12px 25px}
+.hero img{width:100%;background:radial-gradient(#19191530 1px,transparent 1.4px) center/17px 17px}
+#work{padding:30px 0 60px;border-top:2px solid}
+h2{font-size:clamp(30px,4vw,47px);line-height:1.3;letter-spacing:-.045em;margin:0}
+h2 i{color:var(--orange);font-style:normal}
+.filters button{font-size:14px;padding:6px 16px;border-width:1.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:25px}
+.card{text-align:left;border:2px solid;border-radius:20px;overflow:hidden;padding:0;background:#fffdf6;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:4px 5px}
+.cover{height:220px;display:grid;place-items:center;background:#9ee3c4;border-bottom:2px solid;position:relative}
+.cover small{position:absolute;top:15px;left:17px;font:bold 13px monospace}
+.cover svg{width:60%;height:80%;transition:.3s}
+.card:hover svg{transform:scale(1.06)}
+.card .row{padding:16px 19px 0;font-size:24px;letter-spacing:-1px}
+.desc{display:block;padding:2px 19px 20px;font-weight:400;color:#514f48}
+footer{border-top:2px solid;padding:25px 0;font:bold 14px monospace}
+dialog{background:var(--paper);color:inherit;border:2px solid;border-radius:21px;padding:30px;width:min(440px,92%);box-shadow:6px 6px}
+dialog::backdrop{background:#17171299}
+dialog h2{font-size:32px;margin-bottom:16px}
+.close{float:right;font-size:25px}
+#colors button{display:block;width:100%;padding:13px;font-family:monospace}
+#colors{margin:18px 0}
+output{display:block;font:bold 72px monospace;text-align:center;margin:30px 0}
+@media(max-width:760px){
+nav{height:72px}.menu{gap:10px;font-size:14px}.menu>a:first-child{display:none}.logo{font-size:20px}.menu .pill{padding:5px 12px}
+.hero,.grid{grid-template-columns:1fr}.hero{padding:38px 0 24px}.hero img{width:82%;max-width:360px;margin:25px auto 0}
+h1{font-size:15.5vw}p{font-size:16px}.row{flex-wrap:wrap}.filters button{padding:6px 12px}.cover{height:210px}}
+</style>
+<nav id="top"><a href="#top" class="logo"><b>&lt;/&gt;</b>SUKSAN</a><div class="menu"><a href="#work">ผลงาน</a><button onclick="about.showModal()">เกี่ยวกับผม</button><a class="pill" href="https://github.com/suksanfongfon">GitHub ↗</a></div></nav>
+<main>
+<section class="hero"><div><div class="label">PERSONAL PORTFOLIO</div>
+<h1>SUKSAN<span>IDEA <em>to</em></span><span>AI CODING</span></h1>
+<p>ผมใช้ AI ช่วยเขียนโค้ด เปลี่ยนไอเดียให้เป็นเว็บที่ใช้ได้จริง</p>
+<a class="pill cta" href="#work">ดูผลงานทั้งหมด <strong>↓</strong></a></div>
+<img src="mascot.svg" alt="มาสคอตคอมพิวเตอร์สีส้มกำลังวิ่ง" width="520" style="max-width:100%"></section>
+<section id="work"><div class="row"><h2><i>✳</i> ผลงานของผม</h2>
+<div class="filters"><button aria-pressed="true">ทั้งหมด</button> <button>เว็บแอป</button> <button>เดโม</button></div></div>
+<div class="grid">
+<a class="card" href="index.html"><span class="cover"><small>01 / WEB APP</small>
+<svg viewBox="0 0 200 130" aria-hidden="true" style="transform:rotate(-7deg)"><g stroke="#164c40" stroke-width="3" stroke-linejoin="round"><rect x="45" y="22" width="82" height="98" rx="9" fill="#76ddba" transform="rotate(-16 86 71)"/><path d="M78 7H133L158 32V109Q158 118 149 118H78Q69 118 69 109V16Q69 7 78 7Z" fill="white"/><path d="M133 7V32H158M86 86H140M86 98H124" fill="#b6efe0"/><rect x="59" y="40" width="74" height="34" rx="7" fill="#ff896e"/><circle cx="153" cy="99" r="22" fill="#ffdc78"/><path d="M153 110V88M143 98L153 88L163 98M24 39V21M15 30H33M178 48V64M170 56H186" fill="none"/></g><text x="96" y="65" font-size="22" text-anchor="middle" font-weight="bold" fill="#153932">PDF</text></svg>
+</span><span class="row">PageMint <b>↗</b></span><span class="desc">รวม แยก และจัดเรียงหน้า PDF ในเครื่อง</span></a>
+<button class="card" onclick="palette.showModal()"><span class="cover" style="background:#c4b3fa"><small>02 / DEMO</small>
+<svg viewBox="0 0 200 150" aria-hidden="true"><g stroke="#191915" stroke-width="3" transform="translate(52 110)">
+<rect y="-114" width="48" height="132" rx="10" fill="#ff6634" transform="rotate(-14)"/>
+<rect y="-114" width="48" height="132" rx="10" fill="#ffd65a" transform="rotate(12)"/>
+<rect y="-114" width="48" height="132" rx="10" fill="#85deb0" transform="rotate(38)"/>
+<g transform="rotate(64)"><rect y="-114" width="48" height="132" rx="10" fill="#fffbee"/><path fill="#7087ff" d="M0-50V-104Q0-114 10-114H38Q48-114 48-104V-50Z"/></g><circle cx="14" cy="-4" r="6" fill="#191915"/></g></svg></span>
+<span class="row">Color Pop <b>↗</b></span><span class="desc">สุ่มชุดสีและคัดลอกรหัส HEX</span></button>
+<button class="card" onclick="timer.showModal()"><span class="cover" style="background:#ffd779"><small>03 / DEMO</small>
+<svg viewBox="0 0 200 150" aria-hidden="true"><g transform="rotate(13 100 80)" stroke="#191915" stroke-width="4" stroke-linecap="round"><path d="M100 10V35M88 10H112M141 42L151 30" stroke-width="10"/><circle cx="100" cy="84" r="58" fill="#ff642e"/><circle cx="100" cy="84" r="46" fill="#fffbee"/><path d="M100 48V84L128 97" fill="none"/><circle cx="100" cy="84" r="4"/></g></svg></span>
+<span class="row">Focus 25 <b>↗</b></span><span class="desc">จับเวลาทำงานรอบละ 25 นาที</span></button>
+</div></section></main>
+<footer>SUKSAN © 2026<a href="#top">กลับด้านบน ↑</a></footer>
+<dialog id="about"><h2>สวัสดีครับ ผม SUKSAN</h2><p>ผมเริ่มจากงานเล็ก ๆ ที่อยากทำให้สะดวกขึ้น เช่น จัดหน้า PDF โดยไม่ต้องส่งไฟล์ไปที่เซิร์ฟเวอร์ แล้วใช้ AI ช่วยสร้างและทดลองเว็บแอป คุณลองใช้ผลงานแต่ละชิ้นได้จากหน้านี้ครับ</p><a class="pill" href="https://github.com/suksanfongfon">GitHub ↗</a></dialog>
+<dialog id="palette"><h2>Color Pop</h2>แตะสีเพื่อคัดลอกรหัส HEX<div id="colors"></div><button class="pill dark" onclick="randomize()">สุ่มชุดสีใหม่</button> <span id="feedback" role="status"></span></dialog>
+<dialog id="timer"><h2>Focus 25</h2><output id="clock">25:00</output><div class="row"><button class="pill dark" id="toggle">เริ่มจับเวลา</button><button class="pill" id="reset">เริ่มใหม่</button></div></dialog>
+<script>
+document.querySelectorAll('dialog').forEach(dialog=>{
+ const close=document.createElement('button')
+ close.className='close'
+ close.textContent='×'
+ close.setAttribute('aria-label','ปิด')
+ close.onclick=()=>dialog.close()
+ dialog.prepend(close)
+})
+const filters=document.querySelectorAll('.filters button')
+filters.forEach((button,index)=>button.onclick=()=>{
+ filters.forEach(item=>item.setAttribute('aria-pressed',item===button))
+ document.querySelectorAll('.card').forEach((card,i)=>card.hidden=index!==0 && index!==(i===0?1:2))
+})
+function randomize(){
+ colors.replaceChildren()
+ feedback.textContent=''
+ for(let i=0;i<5;i++){
+  const hex='#'+Math.floor(Math.random()*16777216).toString(16).padStart(6,'0').toUpperCase()
+  const swatch=document.createElement('button')
+  swatch.style.background=hex
+  const [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16))
+  swatch.style.color=r*.299+g*.587+b*.114>145?'black':'white'
+  swatch.textContent=hex
+  swatch.onclick=async()=>{
+   try{await navigator.clipboard.writeText(hex);feedback.textContent='คัดลอกแล้ว '+hex}
+   catch{prompt('คัดลอกรหัสสี',hex)}
+  }
+  colors.append(swatch)
+ }
+}
+randomize()
+let remaining=1500000,end=0,interval
+function paint(){
+ const seconds=Math.ceil(remaining/1000)
+ clock.textContent=[Math.floor(seconds/60),seconds%60].map(x=>String(x).padStart(2,'0')).join(':')
+ toggle.textContent=end?'หยุดชั่วคราว':remaining===1500000?'เริ่มจับเวลา':remaining?'ทำต่อ':'ครบเวลาแล้ว'
+ toggle.disabled=!remaining
+}
+function tick(){
+ remaining=Math.max(0,end-Date.now())
+ if(!remaining){clearInterval(interval);end=0}
+ paint()
+}
+toggle.onclick=()=>{
+ if(end){tick();clearInterval(interval);end=0}
+ else{end=Date.now()+remaining;interval=setInterval(tick,250)}
+ paint()
+}
+reset.onclick=()=>{clearInterval(interval);remaining=1500000;end=0;paint()}
+</script></html>
