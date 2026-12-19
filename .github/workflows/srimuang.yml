@@ -17,9 +17,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch wholesale report
         run: |
+          openssl verify srimuang/rapidssl.pem
+          export SSL_CERT_FILE="$RUNNER_TEMP/market-ca.pem"
+          cat /etc/ssl/certs/ca-certificates.crt srimuang/rapidssl.pem > "$SSL_CERT_FILE"
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             cp srimuang/collect.py "$RUNNER_TEMP/collect.py"
-            python3 "$RUNNER_TEMP/collect.py"
+            cd "$RUNNER_TEMP"
+            python3 -c 'from collect import collect,TODAY; collect(TODAY)'
           else
             python3 srimuang/collect.py
           fi
