@@ -62,6 +62,18 @@ summary{cursor:pointer;font-weight:bold}
 #suggestion{background:#dfefbf;border-radius:15px;padding:16px;margin:18px 0}
 #suggestion b{display:block;font-size:21px}
 #grow a{text-decoration:underline}
+
+#grow{width:min(700px,94%);padding:clamp(14px,3vw,28px)}
+#grow .controls{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:7px;margin:12px 0}
+#grow .controls>*{min-width:0;width:100%;border:1px solid;border-radius:10px;background:white;color:inherit;font:inherit;padding:8px;margin:0}
+#highlight{background:#d4ed99;padding:10px;border-radius:10px;font-weight:bold}
+#prices{max-height:36vh;overflow:auto;margin:12px 0;border-block:1px solid}
+#prices table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#prices th{position:sticky;top:0;background:#191915;color:white}
+#prices :is(th,td){text-align:right;padding:8px 6px;border-bottom:1px solid #19191522}
+#prices :is(th,td):first-child{text-align:left}
+#grow small{display:block;margin:8px 0}
+@media(max-width:560px){#grow{font-size:14px}#grow .controls{grid-template-columns:1fr 1fr}#vegetable{grid-column:1/-1}}
 </style>
 <nav id="top"><a href="#top" class="logo"><b>&lt;/&gt;</b>SUKSAN</a><div class="menu"><a href="#work">ผลงาน</a><button onclick="about.showModal()">เกี่ยวกับผม</button><a class="pill" href="https://github.com/suksanfongfon">GitHub ↗</a></div></nav>
 <main>
@@ -87,7 +99,7 @@ summary{cursor:pointer;font-weight:bold}
 <button class="card" onclick="timer.showModal()"><span class="cover" style="background:#ffd779"><small>03 / DEMO</small>
 <svg viewBox="0 0 200 150" aria-hidden="true"><g transform="rotate(13 100 80)" stroke="#191915" stroke-width="4" stroke-linecap="round"><path d="M100 10V35M88 10H112M141 42L151 30" stroke-width="10"/><circle cx="100" cy="84" r="58" fill="#ff642e"/><circle cx="100" cy="84" r="46" fill="#fffbee"/><path d="M100 48V84L128 97" fill="none"/><circle cx="100" cy="84" r="4"/></g></svg></span>
 <span class="row">Focus 25 <b>↗</b></span><span class="desc">จับเวลาทำงานรอบละ 25 นาที</span></button>
-<button class="card" onclick="document.getElementById('grow').showModal()"><span class="cover" style="background:#d4ed99"><small>04 / DEMO</small>
+<button class="card" onclick="document.getElementById('grow').showModal()"><span class="cover" style="background:#d4ed99"><small>04 / MARKET</small>
 <svg viewBox="0 0 200 150" aria-hidden="true"><g stroke="#191915" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
 <path fill="#38ae66" d="M102 60Q93 4 165 9Q162 67 102 60Z"/>
 <path fill="#8dd349" d="M95 68Q40 75 30 22Q92 17 95 68Z"/>
@@ -95,7 +107,7 @@ summary{cursor:pointer;font-weight:bold}
 <path fill="#ff713d" d="M51 85H149L136 137Q135 143 126 143H74Q65 143 64 137Z"/>
 <rect x="43" y="74" width="114" height="20" rx="7" fill="#ffa259"/>
 <path d="M80 108v5m40-5v5m-29 6q9 12 18 0M172 57v16m-8-8h16M22 89v12m-6-6h12" fill="none"/></g></svg></span>
-<span class="row">ปลูกอะไรดี? <b>↗</b></span><span class="desc">เลือกผักให้เหมาะกับพื้นที่และแสงแดด</span></button>
+<span class="row">ปลูกอะไรดี? <b>↗</b></span><span class="desc">เทียบราคาผักรายวันจากตลาดศรีเมือง</span></button>
 </div>
 <details><summary>วิธีนับยอดเข้าชม</summary>
 ยอดผู้ชมประมาณจากจำนวนเบราว์เซอร์ที่เข้าครั้งแรก โดยบันทึกสถานะไว้ในเครื่อง การเปลี่ยนอุปกรณ์หรือล้างข้อมูลอาจทำให้นับซ้ำ ยอดเปิดหน้าเว็บรวมการรีเฟรช ส่วนยอดเปิดผลงานนับทุกครั้งที่กดการ์ดจากหน้านี้ ไม่รวมการเข้าผ่านลิงก์ตรง
@@ -103,13 +115,31 @@ summary{cursor:pointer;font-weight:bold}
 <footer>SUKSAN © 2026<a href="#top">กลับด้านบน ↑</a></footer>
 <dialog id="about"><h2>สวัสดีครับ ผม SUKSAN</h2><p>ผมเริ่มจากงานเล็ก ๆ ที่อยากทำให้สะดวกขึ้น เช่น จัดหน้า PDF โดยไม่ต้องส่งไฟล์ไปที่เซิร์ฟเวอร์ แล้วใช้ AI ช่วยสร้างและทดลองเว็บแอป คุณลองใช้ผลงานแต่ละชิ้นได้จากหน้านี้ครับ</p><a class="pill" href="https://github.com/suksanfongfon">GitHub ↗</a></dialog>
 <dialog id="palette"><h2>Color Pop</h2>แตะสีเพื่อคัดลอกรหัส HEX<div id="colors"></div><button class="pill dark" onclick="randomize()">สุ่มชุดสีใหม่</button> <span id="feedback" role="status"></span></dialog>
-<dialog id="grow"><h2>ปลูกอะไรดี?</h2>
+<dialog id="grow">
+<h2>ปลูกอะไรดี?</h2>
+<div id="marketDate" role="status">กำลังโหลดราคาขายส่ง…</div>
+<div id="marketPanel" hidden>
+<div class="controls">
+<input type="search" id="vegetable" placeholder="ค้นหา เช่น แตงกวา" aria-label="ชื่อผัก">
+<select id="unit" aria-label="หน่วย"></select>
+<select id="order" aria-label="เรียงตาม"><option value="mid">ค่ากลางสูงก่อน</option><option value="diff">ขึ้นมากสุดก่อน</option><option value="name">ชื่อ ก–ฮ</option></select>
+</div>
+<div id="highlight"></div>
+<small>คอลัมน์ ± แสดงส่วนต่างเป็นบาท เทียบค่ากลางของช่วงราคา (ต่ำสุด + สูงสุด) ÷ 2 เฉพาะหน่วยเดียวกัน<br>ราคาขายส่งอาจต่างจากราคาหน้าสวน ควรดูต้นทุนและฤดูเก็บเกี่ยวก่อนตัดสินใจปลูก</small>
+<div id="prices">
+<table><thead><tr><th>ผัก</th><th>ราคา (บาท)</th><th>ค่ากลาง ±</th></tr></thead>
+<tbody id="quotes"></tbody></table></div>
+<small>– หมายถึงข้อมูลไม่พอสำหรับเปรียบเทียบหรือช่วงราคาไม่ถูกต้อง</small>
+</div>
+<div><a href="https://www.taladsrimuang.com/site/product/report_all.php?id=1" target="_blank" rel="noopener">ตลาดศรีเมือง ↗</a> · <a href="https://github.com/suksanfongfon/pdf-tools/tree/main/srimuang" target="_blank" rel="noopener">ข้อมูลย้อนหลัง ↗</a></div>
+<details><summary>ดูผักที่เหมาะกับพื้นที่และแสงแดด</summary>
+
 <label>ปลูกที่ไหน
 <select id="space"><option>ระเบียงหรือกระถางเล็ก</option><option>กระถางใหญ่</option><option>แปลงในสวน</option></select></label>
 <label>โดนแดดโดยตรงวันละกี่ชั่วโมง
 <select id="sun"><option>น้อยกว่า 3 ชั่วโมง</option><option selected>ตั้งแต่ 3 แต่ไม่ถึง 6 ชั่วโมง</option><option>6 ชั่วโมงขึ้นไป</option></select></label>
 <div id="suggestion" aria-live="polite"></div>
-<small>คำแนะนำเบื้องต้น ควรเลือกพันธุ์ให้เหมาะกับฤดูและอากาศในพื้นที่ด้วย<br><a href="https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables" target="_blank" rel="noopener">อ่านเรื่องแสงแดดและการปลูกในภาชนะ ↗</a></small></dialog>
+<small>คำแนะนำเบื้องต้น ควรเลือกพันธุ์ให้เหมาะกับฤดูและอากาศในพื้นที่ด้วย<br><a href="https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables" target="_blank" rel="noopener">อ่านเรื่องแสงแดดและการปลูกในภาชนะ ↗</a></small></details></dialog>
 <script>
 function recommend(){
  const area=document.querySelector('#space').selectedIndex
@@ -124,6 +154,83 @@ function recommend(){
 }
 document.querySelector('#grow').addEventListener('change',recommend)
 recommend()
+</script>
+<script>
+{
+ const el=id=>document.getElementById(id)
+ const base='https://raw.githubusercontent.com/suksanfongfon/pdf-tools/main/srimuang/'
+ const fmt=n=>n.toLocaleString('th-TH',{maximumFractionDigits:2})
+ const stamp=d=>new Date(d+'T00:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'})
+ const key=row=>JSON.stringify([row.group,row.name,row.unit])
+ let rows=[],loading=false
+ async function report(day){
+  const r=await fetch(base+day+'.csv',{signal:AbortSignal.timeout(10000)})
+  if(!r.ok)throw Error()
+  const lines=(await r.text()).trim().split(/\r?\n/).slice(1)
+  if(!lines.length)throw Error()
+  return lines.map(line=>{
+   const [date,category,group,name,lo,hi,unit]=line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/)
+   if(date!==day||!name||!unit)throw Error()
+   const mid=lo&&hi&&+lo<=+hi?(+lo + +hi)/2:null
+   return {group,name,unit,mid,price:mid===null?'–':lo===hi?fmt(+lo):fmt(+lo)+'–'+fmt(+hi)}
+  })
+ }
+ function paintMarket(){
+  const query=el('vegetable').value.trim()
+  const unit=el('unit').value
+  const list=rows.filter(r=>r.unit===unit && r.name.includes(query))
+  const sort=el('order').value
+  list.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'th'):(b[sort]??-Infinity)-(a[sort]??-Infinity))
+  const first=list[0]
+  const title=sort==='diff'?'ค่ากลางเพิ่มมากที่สุด': 'ค่ากลางสูงที่สุด'
+  el('highlight').textContent=!first?'ไม่พบผักในหน่วยนี้ ลองเปลี่ยนหน่วยหรือคำค้น':sort==='name'||(sort==='diff'&&!(first.diff>0))||first.mid===null?list.length+' รายการ · บาท/'+unit:
+   title+'ในผลค้นหา · '+first.name+' '+fmt(first.mid)+' บาท/'+unit
+  el('quotes').replaceChildren()
+  for(const r of list){
+   const tr=el('quotes').insertRow()
+   tr.insertCell().textContent=r.name
+   tr.insertCell().textContent=r.price
+   const delta=tr.insertCell()
+   delta.textContent=r.diff==null?'–':(r.diff>0?'+':'')+fmt(r.diff)
+   if(r.diff)delta.style.color=r.diff>0?'#006842':'#ae371b'
+  }
+  el('prices').scrollTop=0
+ }
+ async function loadMarket(){
+  if(loading)return
+  loading=true
+  try{
+   let days
+   try{
+    const response=await fetch('https://api.github.com/repos/suksanfongfon/pdf-tools/contents/srimuang',{signal:AbortSignal.timeout(5500)})
+    days=(await response.json()).map(x=>x.name).filter(n=>/^\d{4}-\d\d-\d\d\.csv$/.test(n)).sort().reverse().map(n=>n.slice(0,10))
+    if(!days.length)throw Error()
+   }catch{
+    days=[0,1,2].map(i=>new Date(Date.now()+7*3600000-i*86400000).toISOString().slice(0,10))
+   }
+   const results=await Promise.allSettled(days.slice(0,3).map(report))
+   const valid=results.map((r,i)=>({day:days[i],data:r.value})).filter(x=>x.data)
+   const [current,prior]=valid
+   if(!current)throw Error()
+   const previous=new Map(prior?.data.map(r=>[key(r),r.mid])||[])
+   rows=current.data
+   for(const r of rows){
+    const old=previous.get(key(r))
+    r.diff=old==null||r.mid==null?null:r.mid-old
+   }
+   el('marketDate').textContent='ราคาขายส่ง '+stamp(current.day)+' · '+rows.length+' รายการ'+(prior?' เทียบกับ '+stamp(prior.day):' · ยังไม่มีวันเปรียบเทียบ')
+   const selected=el('unit').value||'กิโลกรัม'
+   el('unit').replaceChildren(...Array.from(new Set(rows.map(r=>r.unit)),u=>new Option('บาท/'+u,u,false,u===selected)))
+   el('marketPanel').hidden=false
+   paintMarket()
+  }catch{
+   el('marketPanel').hidden=true
+   el('marketDate').textContent='โหลดราคาไม่ได้ ลองเปิดใหม่หรือดูจากตลาดโดยตรง'
+  }finally{loading=false}
+ }
+ for(const id of ['vegetable','unit','order'])el(id).addEventListener('input',paintMarket)
+ document.querySelector('.card:last-child').addEventListener('click',loadMarket)
+}
 </script>
 <dialog id="timer"><h2>Focus 25</h2><output id="clock">25:00</output><div class="row"><button class="pill dark" id="toggle">เริ่มจับเวลา</button><button class="pill" id="reset">เริ่มใหม่</button></div></dialog>
 <script>
